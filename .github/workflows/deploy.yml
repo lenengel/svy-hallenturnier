@@ -1,0 +1,119 @@
+name: Veröffentlichen
+
+# Lädt die Seite per FTP zu Server-Drome:
+#   Branch main -> Ordner aus FTP_DIR (turniere.svyspertal.at und masters.svyspertal.at)
+# Es gibt nur diese eine Umgebung, keine Dev-Ansicht.
+# Zugangsdaten stehen als Repository Secrets in den Repo-Einstellungen:
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD, FTP_DIR (Ordner endet mit /)
+# Optional als Variable: FTP_PROTOCOL (ftps ist Standard; ftp nur, wenn der Hoster kein FTPS kann)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  # Nur ein Upload zur selben Zeit, der FTP-Server nimmt Verbindungen von GitHub nicht immer an.
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Keine offenen Stellen
+        run: |
+          if grep -n 'class="offen"' *.html; then
+            echo "::error::Es gibt noch Stellen mit der Klasse offen. Erst ausfüllen, dann veröffentlichen."
+            exit 1
+          fi
+
+      - name: Zugangsdaten vorhanden
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ secrets.FTP_DIR }}
+        run: |
+          if [ "$GITHUB_REF_NAME" != main ]; then echo "::error::Veröffentlicht wird nur von main."; exit 1; fi
+          for n in FTP_SERVER FTP_USERNAME FTP_PASSWORD FTP_DIR; do
+            if [ -z "${!n}" ]; then echo "::error::Secret $n fehlt (Settings, Secrets and variables, Actions)."; exit 1; fi
+          done
+
+      - name: Per FTP hochladen
+        id: ftp1
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        env:
+          # Der FTP-Server hat auch eine IPv6-Adresse, die GitHub nicht erreicht. Ohne diese Einstellung
+          # gibt Node den Versuch über IPv4 nach 250 ms auf und der Upload scheitert gelegentlich.
+          NODE_OPTIONS: --network-family-autoselection-attempt-timeout=10000
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_DIR }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            PLAN.md
+            CLAUDE.md
+
+      - name: Kurz warten
+        if: steps.ftp1.outcome == 'failure'
+        run: sleep 45
+
+      - name: Per FTP hochladen (2. Versuch)
+        id: ftp2
+        if: steps.ftp1.outcome == 'failure'
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        env:
+          # Der FTP-Server hat auch eine IPv6-Adresse, die GitHub nicht erreicht. Ohne diese Einstellung
+          # gibt Node den Versuch über IPv4 nach 250 ms auf und der Upload scheitert gelegentlich.
+          NODE_OPTIONS: --network-family-autoselection-attempt-timeout=10000
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_DIR }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            PLAN.md
+            CLAUDE.md
+
+      - name: Kurz warten
+        if: steps.ftp2.outcome == 'failure'
+        run: sleep 45
+
+      - name: Per FTP hochladen (3. Versuch)
+        id: ftp3
+        if: steps.ftp2.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        env:
+          # Der FTP-Server hat auch eine IPv6-Adresse, die GitHub nicht erreicht. Ohne diese Einstellung
+          # gibt Node den Versuch über IPv4 nach 250 ms auf und der Upload scheitert gelegentlich.
+          NODE_OPTIONS: --network-family-autoselection-attempt-timeout=10000
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_DIR }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            PLAN.md
+            CLAUDE.md

@@ -1,0 +1,6 @@
+# Alle Aufrufe über http dauerhaft auf https umleiten.
+# Ausgenommen ist der Pfad, über den Let's Encrypt das Zertifikat erneuert.
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

@@ -9,7 +9,9 @@ Eine eigene kleine Seite, die die Hallenturniere des SV Yspertal bewirbt: Progra
 - Seite für 2027 fertig gebaut: 18. Yspertaler Hallenmasters und 17. Nachwuchs-Hallenturnier, 2., 3. und 6. Jänner 2027.
 - Vorschau als Artefakt: https://claude.ai/artifact/7g3VLKTZLPU31KmueR4RrR
 - Eigenes Repo `lenengel/svy-hallenturnier` seit 27.11.2026.
-- Noch nicht online. Domain und Hoster sind offen.
+- **Adressen:** `turniere.svyspertal.at` (Hauptadresse, steht in `canonical` und `og:url`) und `masters.svyspertal.at`; beide zeigen auf denselben Ordner bei Server-Drome. Nur eine Umgebung, keine Dev-Ansicht.
+- **Veröffentlichen:** Push auf `main` lädt per GitHub Action über FTP hoch (siehe `CLAUDE.md`).
+- Noch nicht online: Subdomains und FTP-Secrets fehlen.
 
 ## Quellen
 
@@ -29,8 +31,8 @@ Eine eigene kleine Seite, die die Hallenturniere des SV Yspertal bewirbt: Progra
 1. Sieger 2025 und 2026 samt Finalergebnis vom Verein bestätigen lassen.
 2. Finalergebnis 2018 fehlt, ebenso die Teilnehmerlisten 2010 und 2012.
 3. „2021 und 2022 gab es kein Hallenmasters“ ist aus der Zählung geschlossen (13. Auflage 2020, 14. Auflage 2023); bestätigen lassen.
-4. Impressum und Datenschutz: gelb markierte Stellen ausfüllen (ZVR-Zahl, Obmann/Obfrau, Behörde, Vereinszweck, Hoster).
-5. Domain und Hoster festlegen; danach `og:url`, `og:image` und `canonical` in `index.html` ergänzen.
+4. Impressum und Datenschutz sind mit den Daten aus dem Rock-im-Tal-Repo ausgefüllt (ZVR 121351863, Obmann Robert Schlager, BH Melk, Hoster Server-Drome). Nachzureichen wie dort: Vereinszweck laut Statuten, Speicherdauer der Protokolle, Vertrag zur Auftragsverarbeitung.
+5. Zum Start: beide Subdomains bei Server-Drome auf einen Ordner legen, HTTPS aktivieren, die vier FTP-Secrets auf GitHub eintragen, Action starten, Seite auf Handy und Desktop prüfen. Soll `masters.svyspertal.at` auf die Hauptadresse umleiten, kommt eine Regel in `.htaccess`.
 6. Das Siegerfoto 2025 (Schnabl All Star Team) fehlt, weil vorne zwei Kinder zu sehen sind. Mit Einwilligung der Eltern kann es dazu.
 7. Nach dem Turnier: Sieger 2027 in die Liste, Fotos ergänzen.
 
