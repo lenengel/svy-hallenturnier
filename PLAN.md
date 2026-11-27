@@ -8,6 +8,7 @@ Eine eigene kleine Seite, die die Hallenturniere des SV Yspertal bewirbt: Progra
 
 - Seite für 2027 fertig gebaut: 18. Yspertaler Hallenmasters und 17. Nachwuchs-Hallenturnier, 2., 3. und 6. Jänner 2027.
 - Vorschau als Artefakt: https://claude.ai/artifact/7g3VLKTZLPU31KmueR4RrR
+- Eigenes Repo `lenengel/svy-hallenturnier` seit 27.11.2026.
 - Noch nicht online. Domain und Hoster sind offen.
 
 ## Quellen

@@ -1,6 +1,6 @@
 # Hallenturniere des SV Yspertal
 
-Statische Seite zum Bewerben der Hallenturniere in der Sporthalle Yspertal (Yspertaler Hallenmasters und Nachwuchs-Hallenturnier). Sie ist aus dem Repo `lenengel/svy` (Ordner `hallenturnier/`) hervorgegangen.
+Statische Seite zum Bewerben der Hallenturniere in der Sporthalle Yspertal (Yspertaler Hallenmasters und Nachwuchs-Hallenturnier). Sie ist am 27.11.2026 aus dem Repo `lenengel/svy` (Ordner `hallenturnier/`) hierher umgezogen; gearbeitet wird nur mehr hier.
 
 **Lies zuerst `PLAN.md`.** Dort stehen Stand, Quellen, offene Punkte und was jedes Jahr zu tauschen ist. Halte `PLAN.md` aktuell.
 
