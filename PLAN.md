@@ -12,14 +12,14 @@ Eine eigene kleine Seite, die die Hallenturniere des SV Yspertal bewirbt: Progra
 - **Adressen:** `turniere.svyspertal.at` (Hauptadresse, steht in `canonical` und `og:url`) und `masters.svyspertal.at`; beide zeigen auf denselben Ordner bei Server-Drome. Nur eine Umgebung, keine Dev-Ansicht.
 - **Veröffentlichen:** Push auf `main` lädt per GitHub Action über FTP hoch (siehe `CLAUDE.md`).
 - **Online seit 27.11.2026** unter https://turniere.svyspertal.at/ und https://masters.svyspertal.at/.
-- Turnierpläne: Im Programm führt ein Link „Turnierplan“ zum jeweiligen Plan bei myTMAN (einfacher Link, nichts eingebettet). Seit 30.12.2026 zum Testen nur bei der U7; weitere Bewerbe bekommen dasselbe Markup (`.mitplan` mit `.zumplan`), nur `turnier_id` und `aria-label` ändern sich. In der Adresse `&` als `&amp;` schreiben.
+- Turnierpläne: Im Programm führt ein Link „Turnierplan“ zum jeweiligen Plan bei myTMAN (einfacher Link, nichts eingebettet). Stand 30.12.2026 bei U7, U8 und Hallenmasters; SVY Kids hat keinen Turnierplan. Weitere Bewerbe bekommen dasselbe Markup (`.mitplan` mit `.zumplan`), nur Adresse und `aria-label` ändern sich. In der Adresse `&` als `&amp;` schreiben.
 
 ## Quellen
 
 | Inhalt | Quelle |
 |---|---|
 | Programm 2027 | Mail von Kurt Einfalt vom 18.11.2026, Mädchentag berichtigt am 27.11.2026 (U12 9:30, U10 12:05, U14 13:15) |
-| Turnierplan-Link U7 | von Daniel am 30.12.2026 (myTMAN, `turnier_id=12970`) |
+| Turnierplan-Links U7, U8, Hallenmasters | von Daniel am 30.12.2026 (myTMAN, 12970, 12971 und 12980) |
 | Mannschaften Hallenmasters 2027 | WhatsApp von Kurt Einfalt vom 27.11.2026 |
 | Plakate 2027 | von Lukas Enengel, Vorlagen im Drive-Ordner „Medienordner SV Yspertal“ (`2026_Hallenturnier`, Illustrator-Dateien) |
 | Sieger 2008–2014 | News-Export der alten Seite (`20141223_news.txt` im Drive) |
