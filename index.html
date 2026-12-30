@@ -169,6 +169,12 @@ a:hover > .arr { transform: translateX(3px); }
 .plan .haupt span { font: 700 26px/1.05 var(--kopf); }
 .plan .haupt b { color: var(--weiss); background: var(--rot); padding: 4px 6px; margin: -4px -6px; border-radius: 4px; justify-self: start; }
 
+/* Bewerb mit Link zum Turnierplan (myTMAN); rutscht bei wenig Platz unter den Namen */
+.plan .mitplan { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-block: -9px -3px; }
+.zumplan { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--leise); border-radius: 6px; font-weight: 600; font-size: 15px; white-space: nowrap; transition: color .15s, border-color .15s; }
+.zumplan .arr { color: var(--gelb); }
+.zumplan:hover { color: var(--gelb); border-color: var(--gelb); }
+
 /* Hallenmasters */
 .masters { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
 .masters__txt { display: grid; gap: 16px; justify-items: start; }
@@ -282,7 +288,7 @@ td.wer { color: #3b3531; min-width: 22ch; }
     <article class="tag">
       <p class="tag__wt">Samstag</p><h3 class="num">2. Jänner</h3>
       <ol class="plan">
-        <li><b>9:00</b><span>U7</span></li>
+        <li><b>9:00</b><div class="mitplan"><span>U7</span><a class="zumplan" href="https://mytman.io/turnierplan-vollbild/?turnier_id=12970&amp;share=1&amp;showheader=1&amp;showinfo=1&amp;showsponsors=0&amp;showvoting=0&amp;showprint=0&amp;refresh=1&amp;automatic_scroll=1&amp;showlogos=0&amp;hide_games=0&amp;hide_tables=1&amp;showqr=0" aria-label="Turnierplan U7">Turnierplan <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></li>
         <li><b>11:45</b><span>SVY Kids</span></li>
         <li><b>12:15</b><span>U8</span></li>
         <li class="haupt"><b>15:00</b><span>18. Yspertaler Hallenmasters</span></li>
