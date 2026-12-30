@@ -12,14 +12,14 @@ Eine eigene kleine Seite, die die Hallenturniere des SV Yspertal bewirbt: Progra
 - **Adressen:** `turniere.svyspertal.at` (Hauptadresse, steht in `canonical` und `og:url`) und `masters.svyspertal.at`; beide zeigen auf denselben Ordner bei Server-Drome. Nur eine Umgebung, keine Dev-Ansicht.
 - **Veröffentlichen:** Push auf `main` lädt per GitHub Action über FTP hoch (siehe `CLAUDE.md`).
 - **Online seit 27.11.2026** unter https://turniere.svyspertal.at/ und https://masters.svyspertal.at/.
-- Turnierpläne: Im Programm führt ein Link „Turnierplan“ zum jeweiligen Plan bei myTMAN (einfacher Link, nichts eingebettet). Stand 30.12.2026 bei U7, U8 und Hallenmasters; SVY Kids hat keinen Turnierplan. Weitere Bewerbe bekommen dasselbe Markup (`.mitplan` mit `.zumplan`), nur Adresse und `aria-label` ändern sich. In der Adresse `&` als `&amp;` schreiben.
+- Turnierpläne: Im Programm führt ein Link „Turnierplan“ zum jeweiligen Plan bei myTMAN (einfacher Link, nichts eingebettet). Stand 30.12.2026 bei allen Bewerben außer SVY Kids (hat keinen Turnierplan). Weitere Bewerbe bekommen dasselbe Markup (`.mitplan` mit `.zumplan`), nur Adresse und `aria-label` ändern sich. In der Adresse `&` als `&amp;` schreiben.
 
 ## Quellen
 
 | Inhalt | Quelle |
 |---|---|
-| Programm 2027 | Mail von Kurt Einfalt vom 18.11.2026, Mädchentag berichtigt am 27.11.2026 (U12 9:30, U10 12:05, U14 13:15) |
-| Turnierplan-Links U7, U8, Hallenmasters | von Daniel am 30.12.2026 (myTMAN, 12970, 12971 und 12980) |
+| Programm 2027 | Mail von Kurt Einfalt vom 18.11.2026, Mädchentag berichtigt am 27.11.2026 (U12 9:30, U10 12:05, U14 13:15); U10 Mädchen entfällt laut Daniel vom 30.12.2026 |
+| Turnierplan-Links | von Daniel am 30.12.2026 (myTMAN: U7 12970, U8 12971, U9 12974, U10 12975, U12 12976, U14 12977, U12 Mädchen 12978, U14 Mädchen 12979, Hallenmasters 12980) |
 | Mannschaften Hallenmasters 2027 | WhatsApp von Kurt Einfalt vom 27.11.2026 |
 | Plakate 2027 | von Lukas Enengel, Vorlagen im Drive-Ordner „Medienordner SV Yspertal“ (`2026_Hallenturnier`, Illustrator-Dateien) |
 | Sieger 2008–2014 | News-Export der alten Seite (`20141223_news.txt` im Drive) |
@@ -36,7 +36,8 @@ Eine eigene kleine Seite, die die Hallenturniere des SV Yspertal bewirbt: Progra
 4. Impressum und Datenschutz sind mit den Daten aus dem Rock-im-Tal-Repo ausgefüllt (ZVR 121351863, Obmann Robert Schlager, BH Melk, Hoster Server-Drome). Nachzureichen wie dort: Vereinszweck laut Statuten, Speicherdauer der Protokolle, Vertrag zur Auftragsverarbeitung.
 5. Erledigt am 27.11.2026: Subdomains, HTTPS, FTP-Secrets und erster Upload. Soll `masters.svyspertal.at` einmal auf die Hauptadresse umleiten, kommt eine Regel in `.htaccess`.
 6. Das Siegerfoto 2025 (Schnabl All Star Team) fehlt, weil vorne zwei Kinder zu sehen sind. Mit Einwilligung der Eltern kann es dazu.
-7. Nach dem Turnier: Sieger 2027 in die Liste, Fotos ergänzen.
+7. Das Nachwuchsplakat (PDF und Vorschaubild) nennt noch die U10 Mädchen um 12:05, die entfallen ist; neues Plakat nötig.
+8. Nach dem Turnier: Sieger 2027 in die Liste, Fotos ergänzen.
 
 ## Jedes Jahr zu tauschen
 
