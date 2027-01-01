@@ -12,7 +12,8 @@ Eine eigene kleine Seite, die die Hallenturniere des SV Yspertal bewirbt: Progra
 - **Adressen:** `turniere.svyspertal.at` (Hauptadresse, steht in `canonical` und `og:url`) und `masters.svyspertal.at`; beide zeigen auf denselben Ordner bei Server-Drome. Nur eine Umgebung, keine Dev-Ansicht.
 - **Veröffentlichen:** Push auf `main` lädt per GitHub Action über FTP hoch (siehe `CLAUDE.md`).
 - **Online seit 27.11.2026** unter https://turniere.svyspertal.at/ und https://masters.svyspertal.at/.
-- Turnierpläne: Im Programm führt ein Link „Turnierplan“ zum jeweiligen Plan bei myTMAN (einfacher Link, nichts eingebettet). Stand 30.12.2026 bei allen Bewerben außer SVY Kids (hat keinen Turnierplan). Weitere Bewerbe bekommen dasselbe Markup (`.mitplan` mit `.zumplan`), nur Adresse und `aria-label` ändern sich. In der Adresse `&` als `&amp;` schreiben.
+- Turnierpläne: Im Programm führt ein Link „Turnierplan“ zum jeweiligen Plan bei myTMAN (einfacher Link, nichts eingebettet). Stand 30.12.2026 bei allen Bewerben außer SVY Kids (hat keinen Turnierplan). Weitere Bewerbe bekommen dasselbe Markup (`.mitplan` mit `.zumplan`), nur Adresse und `aria-label` ändern sich. In der Adresse `&` als `&amp;` schreiben. Die Links öffnen in einem neuen Tab.
+- LIVE-Zeichen (seit 1.1.2027): Ein kleines Skript am Ende von `index.html` zeigt beim laufenden Bewerb „LIVE“, allein nach der Uhrzeit (`data-von` und `data-bis` an jeder Programmzeile, mit Zeitzone `+01:00`). Enden laut myTMAN-Plänen; SVY Kids bis zum Beginn der U8, weil es dafür keinen Plan gibt. Verschiebt sich der Zeitplan, `data-bis` bzw. `data-von` anpassen.
 
 ## Quellen
 
@@ -41,6 +42,6 @@ Eine eigene kleine Seite, die die Hallenturniere des SV Yspertal bewirbt: Progra
 
 ## Jedes Jahr zu tauschen
 
-- Titel, Datum und Auflagen im Kopf (`.hero`), Programm samt Turnierplan-Links (`#programm`), Mannschaften (`#hallenmasters`).
+- Titel, Datum und Auflagen im Kopf (`.hero`), Programm samt Turnierplan-Links und LIVE-Zeiten (`#programm`), Mannschaften (`#hallenmasters`).
 - Plakate: PDFs in `plakate/`, Vorschaubilder in `img/` (aus dem PDF mit 110 dpi gerendert).
 - Siegerliste um das abgelaufene Turnier ergänzen, Bilanz darüber anpassen.
