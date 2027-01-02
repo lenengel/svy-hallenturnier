@@ -193,8 +193,9 @@ a:hover > .arr { transform: translateX(3px); }
 .erg[open] summary svg { transform: rotate(180deg); }
 .spiele { columns: 2; column-gap: 48px; padding: 0 26px 14px; }
 .spiele li { break-inside: avoid; display: grid; grid-template-columns: 44px minmax(0, 1fr) 72px minmax(0, 1fr); gap: 10px; align-items: center; min-height: 52px; padding: 8px 0; border-top: 1px solid var(--linie); font-weight: 500; line-height: 1.25; }
-.spiele time { font-size: 15px; color: var(--leise); font-variant-numeric: tabular-nums; }
-.spiele time + span { text-align: right; }
+.spiele time, .spiele i { font-size: 15px; font-style: normal; white-space: nowrap; color: var(--leise); font-variant-numeric: tabular-nums; }
+.spiele time + span, .spiele i + span { text-align: right; }
+.spiele--nr li { grid-template-columns: 52px minmax(0, 1fr) 72px minmax(0, 1fr); }
 .spiele b { font: 700 28px/1 var(--kopf); text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .spiele .heim { color: var(--gelb); }
 
@@ -282,7 +283,8 @@ td.wer { color: #3b3531; min-width: 22ch; }
   .erg summary { padding-inline: 20px; }
   .spiele { padding-inline: 20px; }
   .spiele li { grid-template-columns: 38px minmax(0, 1fr) 58px minmax(0, 1fr); gap: 6px; font-size: 15px; }
-  .spiele time { font-size: 14px; }
+  .spiele--nr li { grid-template-columns: 48px minmax(0, 1fr) 58px minmax(0, 1fr); }
+  .spiele time, .spiele i { font-size: 14px; }
   .spiele b { font-size: 25px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
@@ -345,7 +347,7 @@ td.wer { color: #3b3531; min-width: 22ch; }
 
 <section class="blk" id="ergebnisse" style="padding-top:0"><div class="wrap">
   <div class="hd"><h2>Ergebnisse</h2><p>Alle Spiele der bereits gespielten Turniere.</p></div>
-  <details class="erg" open>
+  <details class="erg">
     <summary><h3>U7</h3><p class="num">Samstag, 2. Jänner</p><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5 8 10.5 13 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
     <ol class="spiele">
         <li><time>9:00</time><span class="heim">SV Yspertal 1</span><b>3:8</b><span class="heim">SV Yspertal 2</span></li>
@@ -363,6 +365,15 @@ td.wer { color: #3b3531; min-width: 22ch; }
         <li><time>11:00</time><span class="heim">SV Yspertal 1</span><b>0:14</b><span>USC Maria Taferl</span></li>
         <li><time>11:10</time><span>USV Weiten</span><b>5:7</b><span class="heim">SV Yspertal 2</span></li>
         <li><time>11:20</time><span>SV Gottsdorf-M.-P</span><b>8:6</b><span>USC Pöggstall</span></li>
+    </ol>
+  </details>
+  <details class="erg" open>
+    <summary><h3>SVY Kids</h3><p class="num">Samstag, 2. Jänner</p><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5 8 10.5 13 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+    <ol class="spiele spiele--nr">
+        <li><i>Spiel 1</i><span class="heim">SVY Kids</span><b>8:2</b><span>Eltern</span></li>
+        <li><i>Spiel 2</i><span class="heim">SVY Kids</span><b>9:3</b><span>Eltern</span></li>
+        <li><i>Spiel 3</i><span class="heim">SVY Kids</span><b>12:0</b><span>Eltern</span></li>
+        <li><i>Spiel 4</i><span class="heim">SVY Kids</span><b>11:4</b><span>Eltern</span></li>
     </ol>
   </details>
 </div></section>

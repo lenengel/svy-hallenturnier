@@ -14,7 +14,7 @@ Eine eigene kleine Seite, die die Hallenturniere des SV Yspertal bewirbt: Progra
 - **Online seit 27.11.2026** unter https://turniere.svyspertal.at/ und https://masters.svyspertal.at/.
 - Turnierpläne: Im Programm führt ein Link „Turnierplan“ zum jeweiligen Plan bei myTMAN (einfacher Link, nichts eingebettet). Stand 30.12.2026 bei allen Bewerben außer SVY Kids (hat keinen Turnierplan). Weitere Bewerbe bekommen dasselbe Markup (`.mitplan` mit `.zumplan`), nur Adresse und `aria-label` ändern sich. In der Adresse `&` als `&amp;` schreiben. Die Links öffnen in einem neuen Tab.
 - LIVE-Zeichen (seit 1.1.2027): Ein kleines Skript am Ende von `index.html` zeigt beim laufenden Bewerb „LIVE“, allein nach der Uhrzeit (`data-von` und `data-bis` an jeder Programmzeile, mit Zeitzone `+01:00`). Enden laut myTMAN-Plänen; SVY Kids bis zum Beginn der U8, weil es dafür keinen Plan gibt. Verschiebt sich der Zeitplan, `data-bis` bzw. `data-von` anpassen.
-- Ergebnisse (`#ergebnisse`): je gespieltem Bewerb ein aufklappbarer Block (`.erg`) mit allen Spielen, von Hand aus den Angaben von Daniel eingetragen. Die U7 hat keine Tabelle.
+- Ergebnisse (`#ergebnisse`): je gespieltem Bewerb ein aufklappbarer Block (`.erg`) mit allen Spielen, von Hand aus den Angaben von Daniel eingetragen. Die U7 hat keine Tabelle, die SVY Kids spielten viermal gegen die Eltern. Nur der jüngste Block ist aufgeklappt (`open`).
 
 ## Quellen
 
@@ -22,7 +22,7 @@ Eine eigene kleine Seite, die die Hallenturniere des SV Yspertal bewirbt: Progra
 |---|---|
 | Programm 2027 | Mail von Kurt Einfalt vom 18.11.2026, Mädchentag berichtigt am 27.11.2026 (U12 9:30, U10 12:05, U14 13:15); U10 Mädchen entfällt laut Daniel vom 30.12.2026 |
 | Turnierplan-Links | von Daniel am 30.12.2026 (myTMAN: U7 12970, U8 12971, U9 12974, U10 12975, U12 12976, U14 12977, U12 Mädchen 12978, U14 Mädchen 12979, Hallenmasters 12980) |
-| Ergebnisse U7 2027 | von Daniel am 2.1.2027 |
+| Ergebnisse U7 und SVY Kids 2027 | von Daniel am 2.1.2027 |
 | Mannschaften Hallenmasters 2027 | WhatsApp von Kurt Einfalt vom 27.11.2026 |
 | Plakate 2027 | von Lukas Enengel, Vorlagen im Drive-Ordner „Medienordner SV Yspertal“ (`2026_Hallenturnier`, Illustrator-Dateien) |
 | Sieger 2008–2014 | News-Export der alten Seite (`20141223_news.txt` im Drive) |
